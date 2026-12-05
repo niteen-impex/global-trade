@@ -1,4 +1,4 @@
-# Global Trade Exim — Import & Export Website (Angular 22)
+# Viaan Global Trade Exim — Import & Export Website (Angular 22)
 
 A responsive business website built with **Angular 22** (standalone components, signals, zoneless, new `@if/@for` control flow) and ready to deploy on **Vercel**.
 
@@ -69,7 +69,7 @@ vercel --prod   # production deployment
 ```
 
 ### Custom domain
-In Vercel, go to **Project → Settings → Domains → Add** and enter your domain (for example `globaltradeexim.com`). Then add the DNS records Vercel shows you at your domain registrar.
+In Vercel, go to **Project → Settings → Domains → Add** and enter your domain (for example `viaanglobaltrade.com`). Then add the DNS records Vercel shows you at your domain registrar.
 
 > `vercel.json` includes a rewrite to `index.html`, so links such as `/enquiry` and `/connect` work on refresh and when opened directly.
 

@@ -8,8 +8,8 @@ import { SITE } from '../../site.config';
   template: `
     <div class="topbar">
       <div class="container topbar-inner">
-        <span>📞 {{ site.phone }}</span>
-        <span>✉️ {{ site.email }}</span>
+        <a [href]="'tel:' + site.phone.replaceAll(' ', '')">📞 {{ site.phone }}</a>
+        <a [href]="'mailto:' + site.email">✉️ {{ site.email }}</a>
         <span class="hide-sm">🕘 {{ site.hours }}</span>
       </div>
     </div>
@@ -24,13 +24,14 @@ import { SITE } from '../../site.config';
           class="menu-btn"
           type="button"
           [attr.aria-expanded]="open()"
-          aria-label="Toggle menu"
+          aria-controls="primary-navigation"
+          [attr.aria-label]="open() ? 'Close navigation menu' : 'Open navigation menu'"
           (click)="open.set(!open())"
         >
-          {{ open() ? '✕' : '☰' }}
+          <span aria-hidden="true">{{ open() ? '✕' : '☰' }}</span>
         </button>
 
-        <nav [class.show]="open()">
+        <nav id="primary-navigation" [class.show]="open()">
           @for (link of links; track link.path) {
             <a
               [routerLink]="link.path"
