@@ -1,0 +1,135 @@
+<section class="page-hero">
+  <div class="container">
+    <h1>Send an Enquiry</h1>
+    <p>Share your requirement — our export desk replies with pricing and specs within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container enquiry-layout">
+    <div class="card form-card">
+      @if (status() === 'success') {
+        <div class="success-box">
+          <div class="big-icon">✅</div>
+          <h2>Thank you!</h2>
+          <p>Your enquiry has been received. We'll get back to you shortly at the email you provided.</p>
+          <button type="button" class="btn btn-primary" (click)="newEnquiry()">Send another enquiry</button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <h2>Your details</h2>
+          <div class="form-grid">
+            <label>
+              Full name *
+              <input type="text" formControlName="name" autocomplete="name" [class.err]="invalid('name')" />
+              @if (invalid('name')) { <small>Please enter your name.</small> }
+            </label>
+            <label>
+              Company
+              <input type="text" formControlName="company" autocomplete="organization" />
+            </label>
+            <label>
+              Email *
+              <input type="email" formControlName="email" autocomplete="email" [class.err]="invalid('email')" />
+              @if (invalid('email')) { <small>Enter a valid email address.</small> }
+            </label>
+            <label>
+              Phone / WhatsApp *
+              <input type="tel" formControlName="phone" autocomplete="tel" placeholder="+1 555 123 4567" [class.err]="invalid('phone')" />
+              @if (invalid('phone')) { <small>Enter a valid phone number with country code.</small> }
+            </label>
+            <label>
+              Country *
+              <input type="text" formControlName="country" autocomplete="country-name" [class.err]="invalid('country')" />
+              @if (invalid('country')) { <small>Please enter your country.</small> }
+            </label>
+            <label>
+              Enquiry type *
+              <select formControlName="enquiryType">
+                @for (t of enquiryTypes; track t) { <option [value]="t">{{ t }}</option> }
+              </select>
+            </label>
+          </div>
+
+          <h2>Requirement</h2>
+          <div class="form-grid">
+            <label>
+              Product *
+              <input type="text" formControlName="product" list="product-list" placeholder="e.g. Basmati Rice" [class.err]="invalid('product')" />
+              <datalist id="product-list">
+                @for (p of products; track p) { <option [value]="p"></option> }
+              </datalist>
+              @if (invalid('product')) { <small>Which product are you interested in?</small> }
+            </label>
+            <div class="qty-row">
+              <label>
+                Quantity
+                <input type="text" formControlName="quantity" placeholder="e.g. 25" />
+              </label>
+              <label>
+                Unit
+                <select formControlName="unit">
+                  @for (u of units; track u) { <option [value]="u">{{ u }}</option> }
+                </select>
+              </label>
+            </div>
+            <label>
+              Destination port
+              <input type="text" formControlName="destinationPort" placeholder="e.g. Jebel Ali, Dubai" />
+            </label>
+            <label>
+              Preferred Incoterm
+              <select formControlName="incoterm">
+                @for (i of incoterms; track i) { <option [value]="i">{{ i }}</option> }
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Message *
+            <textarea formControlName="message" rows="5" placeholder="Specifications, packaging, certifications, delivery timeline…" [class.err]="invalid('message')"></textarea>
+            @if (invalid('message')) { <small>Please add a few details (at least 10 characters).</small> }
+          </label>
+
+          <input type="text" formControlName="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label class="consent">
+            <input type="checkbox" formControlName="consent" />
+            I agree to be contacted about this enquiry. *
+          </label>
+          @if (invalid('consent')) { <small class="err-text">Please tick the box to continue.</small> }
+
+          @if (status() === 'error') {
+            <div class="alert">Sorry, we couldn't send your enquiry ({{ errorMsg() }}). Please try again or reach us on WhatsApp.</div>
+          }
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="status() === 'sending'">
+              {{ status() === 'sending' ? 'Sending…' : 'Submit Enquiry' }}
+            </button>
+            <a class="btn btn-whatsapp" [href]="whatsappLink()" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
+        </form>
+      }
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h3>Export desk</h3>
+        <p>📍 {{ site.address }}</p>
+        <p>📞 <a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></p>
+        <p>✉️ <a [href]="'mailto:' + site.email">{{ site.email }}</a></p>
+        <p>🕘 {{ site.hours }}</p>
+      </div>
+      <div class="card">
+        <h3>What to include</h3>
+        <ul class="checks">
+          <li>Product grade / specification</li>
+          <li>Quantity and packaging</li>
+          <li>Destination port &amp; Incoterm</li>
+          <li>Required certificates</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
