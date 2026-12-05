@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+.vercel/
+.env*
+.DS_Store

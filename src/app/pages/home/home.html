@@ -1,0 +1,107 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Import · Export · Global Sourcing</span>
+      <h1>{{ site.tagline }}</h1>
+      <p class="lead">
+        We supply premium agro products, spices, textiles and handicrafts to buyers in over 25 countries —
+        with transparent pricing, complete documentation and reliable shipping.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/enquiry" class="btn btn-accent">Send an Enquiry</a>
+        <a routerLink="/products" class="btn btn-ghost">View Products</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Quick quote</h3>
+      <p>Tell us what you need and get a price within 24 hours.</p>
+      <ul class="checks">
+        <li>Free samples for serious buyers</li>
+        <li>FOB, CIF &amp; CNF pricing</li>
+        <li>Export-ready documentation</li>
+      </ul>
+      <a routerLink="/enquiry" class="btn btn-primary btn-block">Request Quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    @for (s of stats; track s.label) {
+      <div class="stat">
+        <strong>{{ s.value }}</strong>
+        <span>{{ s.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>End-to-end trade services</h2>
+    </div>
+    <div class="grid-3">
+      @for (s of services; track s.title) {
+        <div class="card">
+          <div class="card-icon">{{ s.icon }}</div>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Featured</span>
+      <h2>Popular export products</h2>
+    </div>
+    <div class="grid-4">
+      @for (p of featured; track p.name) {
+        <div class="card product">
+          <div class="product-emoji">{{ p.emoji }}</div>
+          <span class="tag">{{ p.category }}</span>
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description }}</p>
+          <a [routerLink]="['/enquiry']" [queryParams]="{ product: p.name }" class="link">Enquire →</a>
+        </div>
+      }
+    </div>
+    <div class="center"><a routerLink="/products" class="btn btn-primary">See all products</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From enquiry to delivery in 4 steps</h2>
+    </div>
+    <div class="grid-4">
+      @for (s of steps; track s.n) {
+        <div class="step">
+          <span class="step-n">{{ s.n }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to source or ship?</h2>
+      <p>Share your requirement and our export desk will reply within one business day.</p>
+    </div>
+    <div class="hero-actions">
+      <a routerLink="/enquiry" class="btn btn-accent">Send Enquiry</a>
+      <a routerLink="/connect" class="btn btn-ghost">Connect on Social</a>
+    </div>
+  </div>
+</section>
